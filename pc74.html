@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПКХАУС74 — Готовые ПК и сборка под заказ в Челябинске</title>
+<style>
+@font-face{font-family:'SouthGhetto';src:url('SOUTHGHETTO.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+:root{--bg:#060608;--card:#0e0e12;--red:#e50914;--green:#00e676;--glow:rgba(229,9,20,0.45);--text:#fff;--muted:#8a8f9e;--line:#1c1c24;--font-p:'SouthGhetto',sans-serif;--font-num:'Exo 2',sans-serif;--font-b:'Plus Jakarta Sans',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.num{font-family:var(--font-num);font-weight:800;letter-spacing:0px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(6,6,8,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo-link{display:flex;align-items:center}
+.logo-img{height:56px;width:auto;max-width:250px;object-fit:contain;display:block}
+.phone{font-family:var(--font-num);font-weight:800;font-size:19px;letter-spacing:0px;display:flex;align-items:center;gap:10px;transition:.3s;white-space:nowrap}
+.phone::before{content:'';width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);flex-shrink:0}
+.phone:hover{color:var(--red)}
+.hero-diag{position:relative;min-height:600px;display:flex;align-items:center;background:#07070a;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-glow{position:absolute;top:-120px;left:-100px;width:480px;height:480px;background:radial-gradient(circle,rgba(229,9,20,.09) 0%,rgba(229,9,20,0) 70%);pointer-events:none;z-index:2}
+.hero-right{position:absolute;top:0;right:0;width:56%;height:100%;clip-path:polygon(16% 0,100% 0,100% 100%,0% 100%);background:#070a14;z-index:1}
+.hero-right-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;position:relative;z-index:1}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,8,.55) 0%,rgba(4,10,28,.15) 50%,rgba(3,8,26,.25) 100%);z-index:2;pointer-events:none}
+.hero-content{position:relative;z-index:5;width:100%;padding:75px 0}
+.hero-left{max-width:560px}
+.tag{font-family:var(--font-num);font-weight:700;font-size:12px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:16px;display:inline-block}
+.hero-left h1{font-family:var(--font-p);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.15;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px}
+.hero-left p{color:#b0b5c4;font-size:15.5px;margin-bottom:24px}
+.hero-list{list-style:none;margin-bottom:34px;display:grid;gap:10px}
+.hero-list li{font-family:var(--font-num);font-weight:700;font-size:16px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.hero-list li::before{content:'';width:6px;height:6px;background:var(--red);box-shadow:0 0 8px var(--red);transform:rotate(45deg);flex-shrink:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--font-p);font-weight:400;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;padding:15px 28px;border-radius:2px;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hero-left .btn{font-family:var(--font-num);font-weight:700;font-size:13px;letter-spacing:1.5px;padding:16px 26px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 25px var(--glow)}
+.btn-red:hover{background:#ff121e;transform:translateY(-2px);box-shadow:0 0 35px rgba(229,9,20,.65)}
+.btn-dark{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff}
+.btn-dark:hover{border-color:var(--red);background:rgba(229,9,20,.1);transform:translateY(-2px)}
+.sec{padding:90px 0;border-bottom:1px solid var(--line)}
+.sec-compact{padding:38px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:20px}
+.sec-title{font-family:var(--font-p);font-weight:400;font-size:clamp(30px,3.8vw,44px);text-transform:uppercase;letter-spacing:1.5px;line-height:1.15}
+.sec-sub{color:var(--muted);max-width:420px;font-size:15px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.perks{background:var(--card);border:1px solid var(--line);padding:22px 18px;text-align:center;transition:.3s}
+.perks:hover{border-color:#2e2e3a;transform:translateY(-3px)}
+.perks-icon{width:38px;height:38px;margin:0 auto 12px;color:var(--red);display:flex;align-items:center;justify-content:center}
+.perks h3{font-family:var(--font-p);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;line-height:1.2}
+.perks p{color:var(--muted);font-size:13.5px;line-height:1.5}
+.catalog-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{font-family:var(--font-num);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 18px;border:1px solid var(--line);background:var(--card);color:var(--muted);transition:.2s}
+.filter-btn:hover{color:#fff;border-color:#353542}
+.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.carousel-nav{display:flex;align-items:center;gap:10px}
+.carousel-hint{font-family:var(--font-num);font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-right:4px;display:inline-flex;align-items:center;gap:6px}
+.carousel-hint-arrow{color:var(--red);display:inline-block;animation:nudgeRight 1.4s ease-in-out infinite}
+@keyframes nudgeRight{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.nav-arrow{width:42px;height:42px;border:1px solid var(--line);background:var(--card);color:#fff;display:flex;align-items:center;justify-content:center;transition:.2s;border-radius:2px}
+.nav-arrow:hover:not(:disabled){border-color:var(--red);background:rgba(229,9,20,.14);color:#fff}
+.nav-arrow:disabled{opacity:.35;cursor:default}
+.carousel-outer{position:relative}
+.carousel-outer::after{content:'';position:absolute;top:0;right:0;bottom:14px;width:135px;background:linear-gradient(90deg,rgba(6,6,8,0) 0%,rgba(6,6,8,.76) 62%,rgba(6,6,8,.98) 100%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 52%);mask-image:linear-gradient(90deg,transparent 0%,#000 52%);pointer-events:none;z-index:10;transition:opacity .3s ease}
+.carousel-outer.at-end::after{opacity:0}
+.grid-9{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-top:6px;padding-bottom:18px;padding-right:110px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--red) #121218}
+.grid-9::-webkit-scrollbar{height:5px}
+.grid-9::-webkit-scrollbar-track{background:#121218;border-radius:3px}
+.grid-9::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+.grid-9 .pc-card{flex:0 0 calc((100% - 66px) / 3.45);min-width:295px;scroll-snap-align:start}
+.pc-card{background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;position:relative}
+.pc-card.hidden{display:none}
+.pc-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transition:.3s;transform-origin:left}
+.pc-card:hover{border-color:#2e2e3a;transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.pc-card:hover::after{transform:scaleX(1)}
+.pc-img-box{width:100%;height:210px;background:radial-gradient(circle at center,#181822 0%,#09090d 100%);border:1px solid var(--line);margin-bottom:20px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.pc-img-box img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;position:relative;z-index:2}
+.pc-card:hover .pc-img-box img{transform:scale(1.05)}
+.pc-img-ph{position:absolute;font-family:var(--font-num);font-weight:700;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;z-index:1}
+.pc-tag{font-family:var(--font-num);font-weight:700;font-size:11px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block}
+.pc-name{font-family:var(--font-p);font-weight:400;font-size:27px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;line-height:1.15}
+.specs{list-style:none;margin-bottom:24px;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.specs span:first-child{color:var(--muted)}
+.specs span:last-child{font-weight:600;text-align:right}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font-family:var(--font-num);font-weight:800;font-size:21px;letter-spacing:0px;white-space:nowrap}
+.btn-sm{font-family:var(--font-p);font-weight:400;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 20px;border:1px solid var(--line);transition:.25s;white-space:nowrap}
+.btn-sm:hover{background:var(--red);border-color:var(--red)}
+.trust-sec{padding:48px 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(14,14,18,.35) 0%,rgba(6,6,8,0) 100%)}
+.trust-box{background:var(--card);border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
+.trust-box::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--red),transparent)}
+.trust-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat-item{background:#08080b;border:1px solid var(--line);padding:22px 14px;text-align:center}
+.stat-val{font-family:var(--font-num);font-weight:800;font-size:clamp(26px,3vw,34px);color:#fff;line-height:1.1;margin-bottom:6px;display:block}
+.stat-val .accent{color:var(--red)}
+.stat-lbl{font-size:13px;color:var(--muted);line-height:1.35}
+.review-card{background:#08080b;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.stars{display:flex;align-items:center;gap:6px;color:#ffb400;font-size:19px;letter-spacing:2px}
+.stars span{font-family:var(--font-num);font-weight:800;font-size:15px;color:#fff;letter-spacing:0;margin-left:6px}
+.review-text{font-size:14.5px;color:#cfd3df;line-height:1.55}
+.custom-calc-sec{padding:90px 0;border-bottom:1px solid var(--line);background:radial-gradient(circle at top right,rgba(229,9,20,.1) 0%,rgba(6,6,8,0) 55%),linear-gradient(180deg,#08080c 0%,#060608 100%)}
+.custom-head{max-width:720px;margin-bottom:34px}
+.custom-head h2{font-family:var(--font-p);font-weight:400;font-size:clamp(32px,4.2vw,48px);text-transform:uppercase;letter-spacing:1.5px;line-height:1.15;margin-bottom:12px}
+.custom-head p{color:var(--muted);font-size:15.5px}
+.picker-box{background:linear-gradient(145deg,#121218 0%,#0b0b0f 100%);border:1px solid var(--line);border-top:2px solid var(--red);padding:32px;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:28px}
+.picker-group label{display:block;font-family:var(--font-num);font-weight:700;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font-num);font-weight:700;font-size:13px;padding:11px 14px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:#cfd3df;border-radius:2px;transition:.2s;text-align:left}
+.chip:hover{border-color:#3a3a48;color:#fff}
+.chip.active{background:rgba(229,9,20,.18);border-color:var(--red);color:#fff;box-shadow:0 0 15px rgba(229,9,20,.25)}
+.picker-result{background:#07070a;border:1px solid var(--line);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.picker-msg-wrap{flex:1;min-width:260px}
+.picker-msg-label{font-family:var(--font-num);font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:block}
+.picker-msg-text{font-size:14.5px;color:#e4e7f0;line-height:1.5}
+.picker-actions{display:flex;gap:10px;flex-wrap:wrap}
+.picker-actions .btn{font-family:var(--font-num);font-weight:700;font-size:12.5px;letter-spacing:1.2px;padding:15px 22px}
+.setup-sec{padding:90px 0;border-bottom:1px solid var(--line)}
+.setup-head{text-align:center;max-width:740px;margin:0 auto 36px}
+.setup-head .tag{margin-bottom:10px}
+.setup-head h2{font-family:var(--font-p);font-weight:400;font-size:clamp(28px,3.6vw,42px);text-transform:uppercase;letter-spacing:1.2px;line-height:1.18;margin-bottom:12px}
+.setup-head p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.setup-cta{margin-top:34px;text-align:center}
+.features-end-sec{padding:80px 0 60px;background:linear-gradient(180deg,var(--bg) 0%,#140406 100%)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.feat{background:var(--card);border:1px solid var(--line);padding:28px 24px}
+.feat h3{font-family:var(--font-p);font-weight:400;font-size:23px;text-transform:uppercase;letter-spacing:1px;margin:10px 0;line-height:1.2}
+.feat p{color:var(--muted);font-size:15px}
+footer{padding:0 0 46px;background:#140406}
+.copy{padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--font-num);font-weight:700;font-size:12px;color:var(--muted);letter-spacing:1.5px;flex-wrap:wrap;gap:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--line);padding:38px 28px;max-width:460px;width:100%;text-align:center;position:relative;border-top:2px solid var(--red)}
+.modal-close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;color:var(--muted);transition:.2s;padding:4px}
+.modal-close:hover{color:#fff}
+.modal-title{font-family:var(--font-p);font-weight:400;font-size:28px;text-transform:uppercase;letter-spacing:1px;margin:6px 0 10px}
+.modal-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.modal-preview{background:#08080b;border:1px solid var(--line);padding:12px 14px;font-size:13px;color:#cfd3df;text-align:left;margin-bottom:20px;line-height:1.45;border-radius:2px}
+.modal-btns{display:flex;flex-direction:column;gap:10px}
+.modal-btns .btn{width:100%;font-family:var(--font-num);font-weight:700;font-size:13px;letter-spacing:1.2px;padding:15px 20px}
+.mobile-bar{display:none}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#16161e;border:1px solid var(--red);color:#fff;font-family:var(--font-num);font-weight:700;font-size:13px;padding:12px 20px;border-radius:2px;z-index:200;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.8);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1024px){
+.grid-4{grid-template-columns:repeat(2,1fr)}
+.grid-9 .pc-card{flex:0 0 calc((100% - 22px) / 2.35)}
+.picker-grid{grid-template-columns:1fr}
+.trust-box{grid-template-columns:1fr}
+.hero-right{width:46%;opacity:.65}
+}
+@media(max-width:768px){
+body{padding-bottom:76px}
+.wrap{padding:0 18px!important}
+header{padding:10px 0}
+.logo-img{height:42px}
+.phone{font-size:14.5px;gap:8px}
+.hero-diag{min-height:auto;display:block}
+.hero-right{width:100%;clip-path:none;opacity:.15}
+.hero-left{max-width:100%}
+.hero-content{padding-top:30px!important;padding-bottom:56px!important}
+.hero-glow{top:-40px;left:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(229,9,20,.13) 0%,rgba(229,9,20,0) 70%)}
+.hero-left h1{font-size:36px;margin-bottom:16px}
+.hero-left p{font-size:14.5px;margin-bottom:20px}
+.hero-list{margin-bottom:28px;gap:8px}
+.hero-list li{font-size:14.5px}
+.sec,.custom-calc-sec,.setup-sec{padding:64px 0}
+.sec-compact{padding:28px 0}
+.trust-sec{padding:36px 0}
+.sec-head{margin-bottom:28px}
+.trust-box{padding:20px 16px;gap:18px}
+.trust-stats{grid-template-columns:1fr;gap:10px}
+.stat-item{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.stat-val{margin-bottom:0;font-size:24px}
+.review-card{padding:18px 16px}
+.catalog-controls{margin-bottom:18px}
+.filter-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;width:100%}
+.filter-btn{white-space:nowrap;flex-shrink:0}
+.carousel-nav{width:100%;justify-content:space-between}
+.nav-arrow{width:38px;height:38px}
+.carousel-outer{margin-right:-18px}
+.carousel-outer::after{width:95px;bottom:14px}
+.grid-9{gap:14px;padding-right:84px}
+.grid-9 .pc-card{flex:0 0 64vw;min-width:236px;max-width:280px}
+.grid-4,.grid-3{grid-template-columns:1fr}
+.pc-card{padding:18px}
+.pc-img-box{height:165px}
+.pc-name{font-size:23px;margin-bottom:12px}
+.specs li{font-size:12.5px;padding:6px 0}
+.price{font-size:18.5px}
+.btn-sm{padding:9px 14px;font-size:13.5px}
+.picker-box{padding:22px 16px}
+.picker-result{padding:16px}
+.picker-actions{width:100%}
+.picker-actions .btn{width:100%}
+.features-end-sec{padding:64px 0 44px}
+.btn{width:100%}
+footer{padding:0 0 36px}
+.copy{justify-content:center;text-align:center}
+.modal{padding:0;align-items:flex-end}
+.modal-box{max-width:100%;border-radius:14px 14px 0 0;padding:30px 20px 34px;border-left:none;border-right:none;border-bottom:none;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(10,10,14,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px}
+.mobile-bar a{font-family:var(--font-num);font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;padding:13px 10px;border-radius:2px;display:flex;align-items:center;justify-content:center;gap:6px}
+.mobile-bar .mb-tg{background:var(--red);color:#fff;box-shadow:0 0 18px var(--glow)}
+.mobile-bar .mb-call{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a href="#" class="logo-link"><img src="logo.png" alt="ПКХАУС74" class="logo-img"></a>
+<a href="tel:+79517999915" class="phone">+7 951 799 99 15</a>
+</div>
+</header>
+<section class="hero-diag">
+<div class="hero-glow"></div>
+<div class="hero-right">
+<img src="banner.jpg" alt="Игровой ПК" class="hero-right-img">
+<div class="hero-right-overlay"></div>
+</div>
+<div class="wrap hero-content">
+<div class="hero-left">
+<span class="tag">ГОТОВЫЕ ПК &amp; СБОРКА ПОД ЗАКАЗ</span>
+<h1>ПК С ДОСТАВКОЙ Г. ЧЕЛЯБИНСК</h1>
+<p>Создаем кастомные игровые и рабочие компьютеры с эталонным кабель-менеджментом, тихим охлаждением и стресс-тестированием. Доставляем бесплатно по Челябинску. По области - от 190р.</p>
+<ul class="hero-list">
+<li>Бесплатная доставка по Челябинску</li>
+<li>Сборка и доставка за 24 часа</li>
+<li>Оплата и проверка при получении</li>
+</ul>
+<div class="btns">
+<a href="https://t.me" target="_blank" data-tg-link class="btn btn-red">Telegram</a>
+<a href="https://vk.ru" target="_blank" data-vk-link class="btn btn-dark">ВКонтакте</a>
+<a href="tel:+79517999915" class="btn btn-dark">Позвонить</a>
+</div>
+</div>
+</div>
+</section>
+<section class="sec-compact">
+<div class="wrap grid-4">
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+<h3>Бесплатная доставка</h3>
+<p>Бесплатно привезём готовый ПК по Челябинску. Доставка по области — от <span class="num">190 ₽</span></p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div>
+<h3>Оплата при получении</h3>
+<p>Заказ оплачивается при получении, после полной проверки работоспособности ПК</p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
+<h3>Проверка при получении</h3>
+<p>На месте получения наш курьер поможет Вам полностью подключить и проверить ПК</p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+<h3>Сборка ПК <span class="num">24</span> часа</h3>
+<p>Не нашли в каталоге интересующую конфигурацию? Мы соберем и доставим её менее чем за <span class="num">24</span> часа</p>
+</div>
+</div>
+</section>
+<section class="sec" id="catalog">
+<div class="wrap">
+<div class="sec-head">
+<div>
+<span class="tag">Lineup <span class="num">2027</span></span>
+<h2 class="sec-title">Актуальные сборки</h2>
+</div>
+<p class="sec-sub"><span class="num">9</span> сбалансированных конфигураций под любые задачи — от киберспорта до <span class="num">4K</span>-рендеринга.</p>
+</div>
+<div class="catalog-controls">
+<div class="filter-bar" id="catalogFilters">
+<button type="button" class="filter-btn active" data-filter="all">Все сборки (9)</button>
+<button type="button" class="filter-btn" data-filter="start">80 – 115 тыс. ₽</button>
+<button type="button" class="filter-btn" data-filter="mid">130 – 180 тыс. ₽</button>
+<button type="button" class="filter-btn" data-filter="top">От 199 тыс. ₽</button>
+</div>
+<div class="carousel-nav">
+<span class="carousel-hint">Листайте сборки <span class="carousel-hint-arrow">→</span></span>
+<div style="display:flex;gap:8px">
+<button type="button" class="nav-arrow" id="prevPcBtn" aria-label="Назад">←</button>
+<button type="button" class="nav-arrow" id="nextPcBtn" aria-label="Вперёд">→</button>
+</div>
+</div>
+</div>
+<div class="carousel-outer" id="carouselOuter">
+<div class="grid-9" id="pcGrid">
+<div class="pc-card" data-tier="start">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc1.jpg</span><img src="pc1.jpg" alt="PC74 | Core" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">01</span> // Start Gaming</span>
+<h3 class="pc-name">PC74 | Core</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 4060 8GB</span></li>
+<li><span>Процессор</span><span>Ryzen 5 5600</span></li>
+<li><span>Память</span><span>16GB DDR4</span></li>
+<li><span>Накопитель</span><span>1TB SSD</span></li>
+<li><span>Блок питания</span><span>550W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">80 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Core', '80 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="start">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc2.jpg</span><img src="pc2.jpg" alt="PC74 | Sprint" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">02</span> // Esports</span>
+<h3 class="pc-name">PC74 | Sprint</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 4060 8GB</span></li>
+<li><span>Процессор</span><span>Core i5-12400F</span></li>
+<li><span>Память</span><span>32GB DDR4</span></li>
+<li><span>Накопитель</span><span>1TB SSD</span></li>
+<li><span>Блок питания</span><span>600W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">95 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Sprint', '95 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="start">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc3.jpg</span><img src="pc3.jpg" alt="PC74 | Prime" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">03</span> // Optimal 2K</span>
+<h3 class="pc-name">PC74 | Prime</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 5060 8GB</span></li>
+<li><span>Процессор</span><span>Ryzen 5 7500F</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>1TB SSD</span></li>
+<li><span>Блок питания</span><span>650W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">115 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Prime', '115 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="mid">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc4.jpg</span><img src="pc4.jpg" alt="PC74 | Snow" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">04</span> // White Edition</span>
+<h3 class="pc-name">PC74 | Snow</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 4060 Ti 8GB</span></li>
+<li><span>Процессор</span><span>Core i5-14400F</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>1TB SSD</span></li>
+<li><span>Блок питания</span><span>650W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">132 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Snow', '132 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="mid">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc5.jpg</span><img src="pc5.jpg" alt="PC74 | Apex" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">05</span> // Bestseller</span>
+<h3 class="pc-name">PC74 | Apex</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 5060 Ti 16GB</span></li>
+<li><span>Процессор</span><span>Ryzen 5 9600X</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>1TB SSD</span></li>
+<li><span>Блок питания</span><span>650W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">155 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Apex', '155 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="mid">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc6.jpg</span><img src="pc6.jpg" alt="PC74 | GT" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">06</span> // Pro Gaming</span>
+<h3 class="pc-name">PC74 | GT</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 4070 Super 12GB</span></li>
+<li><span>Процессор</span><span>Ryzen 7 7700</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>2TB SSD</span></li>
+<li><span>Блок питания</span><span>750W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">178 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | GT', '178 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="top">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc7.jpg</span><img src="pc7.jpg" alt="PC74 | Studio" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">07</span> // Creator &amp; Stream</span>
+<h3 class="pc-name">PC74 | Studio</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 5070 12GB</span></li>
+<li><span>Процессор</span><span>Core i7-14700F</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>2TB SSD</span></li>
+<li><span>Блок питания</span><span>750W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">199 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Studio', '199 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="top">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc8.jpg</span><img src="pc8.jpg" alt="PC74 | Turbo S" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">08</span> // 4K Ultra</span>
+<h3 class="pc-name">PC74 | Turbo S</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 5070 12GB</span></li>
+<li><span>Процессор</span><span>Ryzen 7 7800X3D</span></li>
+<li><span>Память</span><span>32GB DDR5</span></li>
+<li><span>Накопитель</span><span>2TB SSD</span></li>
+<li><span>Блок питания</span><span>750W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">225 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | Turbo S', '225 000 ₽')">Заказать</button></div>
+</div>
+<div class="pc-card" data-tier="top">
+<div>
+<div class="pc-img-box"><span class="pc-img-ph">ФОТО: pc9.jpg</span><img src="pc9.jpg" alt="PC74 | GT3 RS" onerror="this.style.display='none'"></div>
+<span class="pc-tag"><span class="num">09</span> // Flagship</span>
+<h3 class="pc-name">PC74 | GT3 RS</h3>
+<ul class="specs">
+<li><span>Видеокарта</span><span>RTX 5070 Ti 16GB</span></li>
+<li><span>Процессор</span><span>Ryzen 7 7800X3D</span></li>
+<li><span>Память</span><span>64GB DDR5</span></li>
+<li><span>Накопитель</span><span>2TB SSD</span></li>
+<li><span>Блок питания</span><span>850W</span></li>
+<li><span>Операционная система</span><span>Windows 11</span></li>
+<li><span>Гарантия</span><span>12 месяцев</span></li>
+</ul>
+</div>
+<div class="pc-foot"><span class="price">250 000 ₽</span><button class="btn-sm" onclick="openModal('PC74 | GT3 RS', '250 000 ₽')">Заказать</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="trust-sec" id="reviews">
+<div class="wrap">
+<div class="trust-box">
+<div class="trust-stats">
+<div class="stat-item">
+<span class="stat-val"><span class="accent">10</span> лет</span>
+<span class="stat-lbl">Собираем ПК в Челябинске</span>
+</div>
+<div class="stat-item">
+<span class="stat-val"><span class="accent">1000+</span></span>
+<span class="stat-lbl">Готовых сборок выдано клиентам</span>
+</div>
+<div class="stat-item">
+<span class="stat-val"><span class="accent">24</span> ч</span>
+<span class="stat-lbl">Средний срок сборки и доставки</span>
+</div>
+</div>
+<div class="review-card">
+<div>
+<div class="stars">★★★★★ <span>5.0 / 5.0</span></div>
+<p class="review-text" style="margin-top:10px">Реальные отзывы покупателей из Челябинска с фото готовых сборок и рабочих мест в обсуждениях нашей группы ВКонтакте.</p>
+</div>
+<a href="https://vk.ru" target="_blank" data-reviews-link class="btn btn-dark" style="font-family:var(--font-num);font-weight:700;font-size:12px;letter-spacing:1.2px;padding:14px 20px">Читать отзывы ВКонтакте →</a>
+</div>
+</div>
+</div>
+</section>
+<section class="custom-calc-sec" id="custom-build">
+<div class="wrap">
+<div class="custom-head">
+<span class="tag">СБОРКА ПК ПОД ЗАКАЗ</span>
+<h2>СОБЕРЕМ ПК ДЛЯ ВАС - <br>СОЗДАЙ ЗАЯВКУ ЗА <span class="num">5</span> МИНУТ</h2>
+<p>Не нашли подходящий вариант в каталоге? Выберите ваши цели и бюджет ниже — мы сразу сформируем готовую заявку и подберём оптимальную сборку.</p>
+</div>
+<div class="picker-box">
+<div class="picker-grid">
+<div class="picker-group">
+<label>1. Для каких задач нужен ПК?</label>
+<div class="chip-row" id="quizGoal">
+<button type="button" class="chip active" data-val="Игры (FullHD / Киберспорт)">Игры FullHD</button>
+<button type="button" class="chip" data-val="Игры на ультрах в 2K / 4K">Игры 2K / 4K</button>
+<button type="button" class="chip" data-val="Стриминг и запись">Стриминг</button>
+<button type="button" class="chip" data-val="Работа, монтаж и 3D">Работа / Монтаж</button>
+<button type="button" class="chip" data-val="Учёба, дом и офис">Учёба / Дом</button>
+</div>
+</div>
+<div class="picker-group">
+<label>2. Комфортный бюджет</label>
+<div class="chip-row" id="quizBudget">
+<button type="button" class="chip" data-val="до 100 000 ₽">До 100 000 ₽</button>
+<button type="button" class="chip active" data-val="100 000 – 150 000 ₽">100–150 000 ₽</button>
+<button type="button" class="chip" data-val="150 000 – 200 000 ₽">150–200 000 ₽</button>
+<button type="button" class="chip" data-val="от 200 000 ₽ и выше">200 000 ₽+</button>
+</div>
+</div>
+<div class="picker-group">
+<label>3. Что нужно собрать?</label>
+<div class="chip-row" id="quizSetup">
+<button type="button" class="chip active" data-val="Только системный блок">Только ПК</button>
+<button type="button" class="chip" data-val="ПК + монитор и периферия под ключ">ПК + периферия</button>
+</div>
+</div>
+</div>
+<div class="picker-result">
+<div class="picker-msg-wrap">
+<span class="picker-msg-label">Готовый текст вашей заявки:</span>
+<div class="picker-msg-text" id="quizPreviewText">Привет! Нужен подбор ПК под заказ. Задача: Игры (FullHD / Киберспорт), бюджет: 100 000 – 150 000 ₽, комплект: Только системный блок.</div>
+</div>
+<div class="picker-actions">
+<a href="https://t.me" target="_blank" id="quizTgBtn" class="btn btn-red">Написать в Telegram</a>
+<a href="https://vk.ru" target="_blank" id="quizVkBtn" class="btn btn-dark">Группа ВКонтакте</a>
+<button type="button" class="btn btn-dark" onclick="copyText(document.getElementById('quizPreviewText').textContent)">Скопировать текст</button>
+<a href="tel:+79517999915" class="btn btn-dark">+7 951 799 99 15</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="setup-sec" id="setup">
+<div class="wrap">
+<div class="setup-head">
+<span class="tag">КОМПЛЕКТ ПОД КЛЮЧ</span>
+<h2>Соберём не только ПК, но и всё рабочее место</h2>
+<p>Подберём монитор, клавиатуру, мышь и гарнитуру под ваш бюджет и задачи — привезём, подключим и настроим всё разом</p>
+</div>
+<div class="grid-4">
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div>
+<h3>Мониторы</h3>
+<p><span class="num">60–360</span> Гц, IPS и OLED матрицы, плоские и изогнутые экраны под игры и работу</p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg></div>
+<h3>Клавиатуры</h3>
+<p>Обычные и механические модели, тихие свитчи, компактные <span class="num">65%</span> и полноразмерные форматы</p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg></div>
+<h3>Игровые мыши</h3>
+<p>Ультралёгкие проводные и беспроводные мыши с точными сенсорами и эргономичной формой</p>
+</div>
+<div class="perks">
+<div class="perks-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div>
+<h3>Звук и свет</h3>
+<p>Игровые гарнитуры с чистым микрофоном, настольные колонки и атмосферная подсветка стола</p>
+</div>
+</div>
+<div class="setup-cta">
+<button class="btn btn-red" onclick="openModal('Комплект под ключ', '', 'Выберите удобный способ связи для подбора полного комплекта:')">Подобрать полный комплект</button>
+</div>
+</div>
+</section>
+<section class="features-end-sec">
+<div class="wrap grid-3">
+<div class="feat">
+<span class="tag"><span class="num">01</span> // Cable Management</span>
+<h3>Идеальная эстетика</h3>
+<p>Скрытая укладка проводов, надежные кабели и синхронизация подсветки без лишнего визуального шума.</p>
+</div>
+<div class="feat">
+<span class="tag"><span class="num">02</span> // Stress Test</span>
+<h3>ПРОВЕРКА СТРЕСС-ТЕСТИРОВАНИЕМ</h3>
+<p>Тестируем каждый узел в OCCT, FurMark и реальных играх. Настраиваем кривые вентиляторов и андервольтинг.</p>
+</div>
+<div class="feat">
+<span class="tag"><span class="num">03</span> // Custom Build</span>
+<h3>Любая конфигурация</h3>
+<p>Изменим любой компонент из каталога или соберем уникальный проект с нуля строго под ваш бюджет.</p>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="copy">
+<span>© <span class="num">2027</span> ПКХАУС74 // В деле с <span class="num">2017</span>.</span>
+<span>CUSTOM PC STUDIO | г. Челябинск</span>
+</div>
+</div>
+</footer>
+<div class="mobile-bar">
+<a href="https://t.me" target="_blank" data-tg-link class="mb-tg">Telegram</a>
+<a href="tel:+79517999915" class="mb-call">Позвонить</a>
+</div>
+<div class="modal" id="orderModal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()">×</button>
+<span class="tag">ПК74</span>
+<h3 class="modal-title" id="modalPcName">PC74 | Core</h3>
+<p class="modal-sub" id="modalSubText">Выберите удобный способ связи для заказа этой сборки:</p>
+<div class="modal-preview" id="modalMsgPreview">Привет! Интересует сборка PC74 | Core за 80 000 ₽.</div>
+<div class="modal-btns">
+<a href="https://t.me" target="_blank" id="modalTgBtn" class="btn btn-red">Написать в Telegram</a>
+<a href="https://vk.ru" target="_blank" id="modalVkBtn" class="btn btn-dark">Написать ВКонтакте</a>
+<button type="button" class="btn btn-dark" onclick="copyText(document.getElementById('modalMsgPreview').textContent)">Скопировать текст заявки</button>
+<a href="tel:+79517999915" class="btn btn-dark">Позвонить +7 951 799 99 15</a>
+</div>
+</div>
+</div>
+<div class="toast" id="toast">Текст заявки скопирован!</div>
+<script>
+const TG_BASE='https:'+'//t.me';
+const CONFIG={tgUsername:'pc_house_74',vkChatUrl:'https://vk.me/consultant_pc74',vkReviewsUrl:'https://vk.ru/topic-157273468_36312941?offset=0'};
+function buildTgUrl(t){const e=encodeURIComponent(t);return CONFIG.tgUsername?TG_BASE+'/'+CONFIG.tgUsername+'?text='+e:TG_BASE+'/share/url?url='+encodeURIComponent(' ')+'&text='+e}
+function buildVkUrl(){return CONFIG.vkChatUrl||'https://vk.ru'}
+document.addEventListener('DOMContentLoaded',function(){const b=CONFIG.tgUsername?TG_BASE+'/'+CONFIG.tgUsername:TG_BASE;document.querySelectorAll('[data-tg-link]').forEach(function(e){e.href=b});document.querySelectorAll('[data-vk-link]').forEach(function(e){e.href=buildVkUrl()});document.querySelectorAll('[data-reviews-link]').forEach(function(e){e.href=CONFIG.vkReviewsUrl});updateQuiz();updateCarouselState()});
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(showToast)}else{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);showToast()}}
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function setupChips(id){const g=document.getElementById(id);if(!g)return;g.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});b.classList.add('active');updateQuiz()})})}
+setupChips('quizGoal');setupChips('quizBudget');setupChips('quizSetup');
+function updateQuiz(){const g=document.querySelector('#quizGoal .chip.active');const b=document.querySelector('#quizBudget .chip.active');const s=document.querySelector('#quizSetup .chip.active');const msg='Привет! Нужен подбор ПК под заказ. Задача: '+(g?g.dataset.val:'')+', бюджет: '+(b?b.dataset.val:'')+', комплект: '+(s?s.dataset.val:'')+'.';document.getElementById('quizPreviewText').textContent=msg;document.getElementById('quizTgBtn').href=buildTgUrl(msg);document.getElementById('quizVkBtn').href=buildVkUrl()}
+const pcGrid=document.getElementById('pcGrid'),carouselOuter=document.getElementById('carouselOuter'),prevPcBtn=document.getElementById('prevPcBtn'),nextPcBtn=document.getElementById('nextPcBtn');
+function getScrollStep(){const f=pcGrid.querySelector('.pc-card:not(.hidden)');return f?f.offsetWidth+(window.innerWidth<=768?14:22):300}
+function updateCarouselState(){if(!pcGrid||!carouselOuter)return;const m=pcGrid.scrollWidth-pcGrid.clientWidth,c=pcGrid.scrollLeft;if(prevPcBtn)prevPcBtn.disabled=c<=4;if(nextPcBtn)nextPcBtn.disabled=m<=8||c>=m-8;carouselOuter.classList.toggle('at-end',m<=8||c>=m-16)}
+if(prevPcBtn&&nextPcBtn&&pcGrid){prevPcBtn.addEventListener('click',function(){pcGrid.scrollBy({left:-getScrollStep(),behavior:'smooth'})});nextPcBtn.addEventListener('click',function(){pcGrid.scrollBy({left:getScrollStep(),behavior:'smooth'})});pcGrid.addEventListener('scroll',updateCarouselState,{passive:true});window.addEventListener('resize',updateCarouselState);let nudged=false;if('IntersectionObserver'in window){const obs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting&&!nudged&&pcGrid.scrollLeft===0){nudged=true;setTimeout(function(){pcGrid.scrollBy({left:75,behavior:'smooth'});setTimeout(function(){pcGrid.scrollBy({left:-75,behavior:'smooth'})},480)},350);obs.disconnect()}})},{threshold:0.35});obs.observe(pcGrid)}}
+document.querySelectorAll('.filter-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('#pcGrid .pc-card').forEach(function(c){c.classList.toggle('hidden',f!=='all'&&c.dataset.tier!==f)});pcGrid.scrollTo({left:0,behavior:'smooth'});setTimeout(updateCarouselState,60)})});
+function openModal(name,price,sub){document.getElementById('modalPcName').textContent=name;document.getElementById('modalSubText').textContent=sub||'Выберите удобный способ связи для заказа:';const msg=price?'Привет! Интересует сборка '+name+' за '+price+'. Подскажите по наличию и срокам доставки.':'Привет! Хочу подобрать «'+name+'» (ПК + периферия) под ключ.';document.getElementById('modalMsgPreview').textContent=msg;document.getElementById('modalTgBtn').href=buildTgUrl(msg);document.getElementById('modalVkBtn').href=buildVkUrl();document.getElementById('orderModal').classList.add('open')}
+function closeModal(){document.getElementById('orderModal').classList.remove('open')}
+</script>
+</body>
+</html>
